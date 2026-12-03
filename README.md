@@ -4,7 +4,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
 ![License](https://img.shields.io/github/license/chris-h-sg/aoe2-squire)
 
-[⬇ Latest Release](https://github.com/chris-h-sg/aoe2-squire/releases/latest) · [💬 Discord](https://discord.gg/A9QXpDUHX)
+[⬇ Latest Release](https://github.com/chris-h-sg/aoe2-squire/releases/latest) · [💬 Discord](https://discord.gg/k9DubjSJAQ)
 
 ---
 
@@ -93,7 +93,7 @@ A window will appear asking you to select the file manually. If you don't select
 
 Got a bug, feature request, or feedback for your squire?
 
-[💬 Join the Discord](https://discord.gg/A9QXpDUHX)
+[💬 Join the Discord](https://discord.gg/k9DubjSJAQ)
 
 ---
 
