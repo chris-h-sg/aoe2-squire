@@ -12,14 +12,14 @@ AoE2 Squire is a free, zero-install match analyzer for **Age of Empires II: Defi
 
 <a href="assets/report-sample.png"><img src="assets/report-sample.png" alt="Sample Post-Game Report showing timeline and efficiency metrics" width="600"></a>
 
-This report shows how the player NotQuiteLegend is managing their idle villagers well (★★★, red line in the chart) but got housed multiple times (★, red overlays) and didn't keep up consistent villager villager production (blue line). They floated a lot of food in late Feudal and early Castle Age (red bar at the top).
+This report shows how the player NotQuiteLegend is managing their idle villagers well (★★★, red line in the chart) but got housed multiple times (★, red overlays) and didn't keep up consistent villager production (blue line). They floated a lot of food in late Feudal and early Castle Age (red bar at the top).
 
 ---
 
 ## What It Tracks
 
   - **Idle Villagers:** Gather time lost due to idle villagers.
-  - **Housing Efficiency:** Time spent population-blocked or with units queued while close the housing limit.
+  - **Housing Efficiency:** Time spent population-blocked or with units queued while close to the housing limit.
   - **Villager Graph:** Your villager count over time, showing when you stopped producing or lost villagers.
   - **Floating Resources:** Periods where you stockpiled resources too long. Ignores intentional saving up for aging up or castles.
 
