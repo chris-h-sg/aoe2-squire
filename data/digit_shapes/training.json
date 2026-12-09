@@ -1,0 +1,105 @@
+{
+    "_comment": "Screenshots the shape sets are learned from (cargo run --release --bin learn_shapes; see data/digit_shapes/README.md). Paths are relative to the repository root; recordings/ is not in git (data release). value_sets name the numbers a group of screenshots shows, by field. A set with shapes_from copies that set's learned shapes and only fits its own pen heights on its screenshots.",
+    "value_sets": {
+        "sweep": {
+            "wood_vils": "25", "food_vils": "17", "gold_vils": "8", "stone_vils": "9", "population_vils": "64", "idle_vils": "3",
+            "wood_total": "18249", "food_total": "16800", "gold_total": "10000", "stone_total": "3400", "population_total": "64/75"
+        },
+        "all_digits": {
+            "wood_vils": "25", "food_vils": "17", "gold_vils": "8", "stone_vils": "9", "population_vils": "104", "idle_vils": "36",
+            "wood_total": "18139", "food_total": "14800", "gold_total": "10000", "stone_total": "2750", "population_total": "104/160"
+        }
+    },
+    "sets": [
+        {
+            "id": "base_default",
+            "layout": "base",
+            "font": "combined",
+            "description": "Base game panel, default font (the 'smooth' font option draws the same pixels). Anti-Alias Text on and off.",
+            "shots": [
+                ["recordings/screenshots/base_default/75.png", "sweep"],
+                ["recordings/screenshots/base_default/80.png", "sweep"],
+                ["recordings/screenshots/base_default/85.png", "sweep"],
+                ["recordings/screenshots/base_default/90.png", "sweep"],
+                ["recordings/screenshots/base_default/95.png", "sweep"],
+                ["recordings/screenshots/base_default/105.png", "sweep"],
+                ["recordings/screenshots/base_default/110.png", "sweep"],
+                ["recordings/screenshots/base_default/115.png", "sweep"],
+                ["recordings/screenshots/base_default/120.png", "sweep"],
+                ["recordings/screenshots/base_default/125.png", "sweep"],
+                ["recordings/screenshots/base_default/100_aa_digits.png", "all_digits"],
+                ["recordings/screenshots/base_default/100_no_aa_digits.png", "all_digits"]
+            ]
+        },
+        {
+            "id": "base_sans",
+            "layout": "base",
+            "font": "combined_sansserif",
+            "description": "Base game panel, sans-serif font. Anti-Alias Text on and off.",
+            "shots": [
+                ["recordings/screenshots/base_sans/75.png", "all_digits"],
+                ["recordings/screenshots/base_sans/75_no_aa.png", "all_digits"],
+                ["recordings/screenshots/base_sans/80.png", "all_digits"],
+                ["recordings/screenshots/base_sans/85.png", "all_digits"],
+                ["recordings/screenshots/base_sans/90.png", "all_digits"],
+                ["recordings/screenshots/base_sans/95.png", "all_digits"],
+                ["recordings/screenshots/base_sans/100.png", "all_digits"],
+                ["recordings/screenshots/base_sans/100_no_aa.png", "all_digits"],
+                ["recordings/screenshots/base_sans/105.png", "all_digits"],
+                ["recordings/screenshots/base_sans/110.png", "all_digits"],
+                ["recordings/screenshots/base_sans/115.png", "all_digits"],
+                ["recordings/screenshots/base_sans/120.png", "all_digits"],
+                ["recordings/screenshots/base_sans/125.png", "all_digits"],
+                ["recordings/screenshots/base_sans/125_no_aa.png", "all_digits"]
+            ]
+        },
+        {
+            "id": "anne_hk_default",
+            "layout": "anne_hk",
+            "font": "combined",
+            "description": "Anne_HK resource panel mod, default font. Anti-Alias Text on and off.",
+            "shots": [
+                ["recordings/screenshots/anne_hk_default/75.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/75_no_aa.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/80.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/85.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/90.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/95.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/100.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/100_no_aa.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/105.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/110.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/115.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/120.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/125.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_default/125_no_aa.png", "all_digits"]
+            ]
+        },
+        {
+            "id": "anne_hk_smooth",
+            "layout": "anne_hk",
+            "font": "combined",
+            "shapes_from": "base_default",
+            "description": "Anne_HK resource panel mod, smooth font: the base_default shapes with this layout's pen heights.",
+            "shots": [
+                ["recordings/screenshots/anne_hk_smooth/75.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_smooth/100.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_smooth/100_no_aa.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_smooth/125.png", "all_digits"]
+            ]
+        },
+        {
+            "id": "anne_hk_sans",
+            "layout": "anne_hk",
+            "font": "combined_sansserif",
+            "shapes_from": "base_sans",
+            "description": "Anne_HK resource panel mod, sans-serif font: the base_sans shapes with this layout's pen heights.",
+            "shots": [
+                ["recordings/screenshots/anne_hk_sans/75.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_sans/100.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_sans/100_no_aa.png", "all_digits"],
+                ["recordings/screenshots/anne_hk_sans/125.png", "all_digits"]
+            ]
+        }
+    ]
+}

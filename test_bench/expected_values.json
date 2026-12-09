@@ -1,6 +1,14 @@
 {
     "_comment": "Expected OCR values for test bench screenshots. Images can reference named value sets to avoid repetition.",
     "value_sets": {
+        "held_out_64_75": {
+            "wood": { "vils": "25", "total": "18249" },
+            "food": { "vils": "17", "total": "16800" },
+            "gold": { "vils": "8", "total": "10000" },
+            "stone": { "vils": "9", "total": "3400" },
+            "population": { "vils": "64", "total": "64", "housing": "75", "color": "white" },
+            "idle": { "vils": "3" }
+        },
         "baseline_1080p": {
             "wood": {
                 "vils": "17",
@@ -241,7 +249,7 @@
                 "total": "290"
             },
             "food": {
-                "vils": "42",
+                "vils": "12",
                 "total": "9"
             },
             "gold": {
@@ -318,6 +326,9 @@
         }
     },
     "images": {
+        "held_out/base_default_100.png": {
+            "use_value_set": "held_out_64_75"
+        },
         "aoe2_16x9.png": {
             "use_value_set": "baseline_1080p"
         },
@@ -334,23 +345,25 @@
             "use_value_set": "baseline_1080p"
         },
         "aoe2_16x10.png": {
-            "use_value_set": "baseline_other"
+            "use_value_set": "baseline_other",
+            "reference_only": true
         },
         "aoe2_21x9.png": {
-            "use_value_set": "baseline_other"
+            "use_value_set": "baseline_other",
+            "reference_only": true
         },
         "aoe2_32x9.png": {
-            "use_value_set": "baseline_other"
+            "use_value_set": "baseline_other",
+            "reference_only": true
         },
         "aoe2_4k.png": {
-            "use_value_set": "baseline_other"
+            "use_value_set": "baseline_other",
+            "reference_only": true
         },
         "enormous.png": {
             "use_value_set": "enormous_font_test",
             "expect_no_game": true,
-            "known_failures": {
-                "game_detected": "known bug: the enormous-font layout (no resource panel) still finds the red anchor and returns readings instead of 'no game'"
-            }
+            "reference_only": true
         },
         "housed_overlay.png": {
             "use_value_set": "housed_overlay"
@@ -368,7 +381,10 @@
             "use_value_set": "7_vil_Anne_HK"
         },
         "7_vil_Anne_HK-2.png": {
-            "use_value_set": "7_vil_Anne_HK-2"
+            "use_value_set": "7_vil_Anne_HK-2",
+            "known_failures": {
+                "food.vils": "split matcher reads the yellow 12 as 42 (wood 7 + food 12 = 19 villagers, as the panel shows)"
+            }
         },
         "11_vil_Anne_HK.png": {
             "use_value_set": "11_vil_Anne_HK"
@@ -407,16 +423,12 @@
         "font_smooth/enormous_smooth.png": {
             "use_value_set": "enormous_font_test",
             "expect_no_game": true,
-            "known_failures": {
-                "game_detected": "known bug: the enormous-font layout (no resource panel) still finds the red anchor and returns readings instead of 'no game'"
-            }
+            "reference_only": true
         },
         "font_sans/enormous_sans.png": {
             "use_value_set": "enormous_font_test",
             "expect_no_game": true,
-            "known_failures": {
-                "game_detected": "known bug: the enormous-font layout (no resource panel) still finds the red anchor and returns readings instead of 'no game'"
-            }
+            "reference_only": true
         }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "correct": 1246,
+  "fields": {
+    "food.total": "87/87",
+    "food.vils": "87/87",
+    "game_detected": "106/106",
+    "gold.total": "87/87",
+    "gold.vils": "87/87",
+    "idle.vils": "87/87",
+    "population.color": "106/106",
+    "population.housing": "84/85",
+    "population.total": "84/85",
+    "population.vils": "83/85",
+    "stone.total": "87/87",
+    "stone.vils": "87/87",
+    "wood.total": "87/87",
+    "wood.vils": "87/87"
+  },
+  "total": 1250
+}

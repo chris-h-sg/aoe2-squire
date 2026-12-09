@@ -97,10 +97,23 @@ This log captures the high-level architectural and design decisions of the AoE2 
 *   **Decision**: Provide a Windows file chooser fallback when automated replay discovery fails, defaulting to the most recently modified savegame directory.
 *   **Reasoning**: Handles edge cases for advanced users (casters, analysts) where the replay file might be manipulated before the capture starts, without breaking the automated flow.
 
+## Digit Recognition
+
+### 1. Learned Glyph Shapes
+*   **Decision**: The digit matcher (`src/pipeline/learned/`) reads each panel number as a whole. It renders candidate strings from per-character coverage images learned from screenshots (`data/digit_shapes/`, `learn_shapes`), with every glyph at its own sub-pixel position, and keeps the best fit; a dynamic programme over x replaces splitting. Sizes and positions follow the game's layout rule (`PointSize * 0.625 * ui_scale`, per layout in `layout.rs`). Every character gets a confidence (the margin to its best substitute), and a doubtful field is left unread. Font, layout and shape set are detected on the first frames of a match. The older split matcher (characters split apart, then matched against scaled templates) stays available behind `--matcher split` for comparison.
+*   **Reasoning**:
+    *   Splitting caused most misreads: at 75% UI a 0 falls apart into two pieces and is read as 11. Reading whole numbers removes splitting. On the fixtures the learned matcher has no wrong value where the split matcher has dozens, at about the same CPU cost per frame.
+    *   An unread value is better than a wrong one: sync and analysis skip unread values, while a wrong value distorts them.
+    *   Rendering the digits exactly from the game's own shader and font files does not work: the shaders port exactly, but the glyph outlines on screen differ from the font atlas (best ~40-55 grey levels RMSE, against ~15-25 for learned shapes).
+    *   Learned shapes generalise: shapes learned from a few UI sizes read 75-125%, and shapes learned with Anti-Alias Text on read it off. Villager counts and totals need their own shapes, because the outline changes the glyph edges.
+    *   A UI mod needs only its layout file (`widgetui/resourcepanel.json`) and a few screenshots, not new code.
+*   **Special cases**: the Anne_HK idle count is white over a black outline on the red bell, so it is read as outlined text with the villager-count shapes. While housed, the edge of the flashing population box lies inside the population text region, so while that text is yellow, columns that are ink over the whole region height are not scored.
+*   **Limits**: in compressed video stills a few population fields stay unread (the villager count over its icon, a mid-fade colour). Resolutions above 1080p, and the Anne_HK bell at UI sizes other than 75% and 100%, are untested. Current accuracy per field: `test_bench/snapshots/vision_accuracy_learned.json`.
+
 ## UI Mod Support
 
 ### 1. Dynamic Mod Detection (Anne_HK)
-*   **Decision**: Detect `Anne_HK resource panels` via pixel-color signatures in the wood villager panel and automatically adjust the vision pipeline.
+*   **Decision**: Detect `Anne_HK resource panels` via pixel-color signatures in the wood villager panel and automatically adjust the vision pipeline. (The greyscale mode below is the split matcher's; the learned matcher picks layout and shape set itself, see "Learned Glyph Shapes".)
 *   **Reasoning**: 
     *   Many competitive players use this mod that changes text colors and clears out panel backgrounds.
     *   By detecting the mod once per frame, we can switch to an "Ignore Color" (Greyscale) extraction mode and adjust bounding box heights to accommodate larger modded fonts, without requiring the user to switch profiles or configuration files manually.
