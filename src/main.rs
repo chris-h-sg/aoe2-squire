@@ -1,5 +1,5 @@
 use aoe2_squire::analysis::run;
-use aoe2_squire::constants::{SMOOTH_VILS_MAX_DURATION_MS, SMOOTH_VILS_MIN_SPIKE};
+use aoe2_squire::constants::{DISCORD_URL, SMOOTH_VILS_MAX_DURATION_MS, SMOOTH_VILS_MIN_SPIKE};
 use aoe2_squire::{capture, pipeline, report, types};
 use std::error::Error;
 use std::fs;
@@ -64,7 +64,7 @@ fn main() {
         eprintln!("A fatal error occurred (panic):");
         eprintln!("{}", panic_info);
         eprintln!("\nPlease report this error via Discord:");
-        eprintln!("https://discord.gg/A9QXpDUHX");
+        eprintln!("{DISCORD_URL}");
         eprintln!("========================================");
         wait_for_user();
     }));
@@ -88,7 +88,7 @@ fn main() {
         eprintln!("\n========================================");
         eprintln!("ERROR: {}", e);
         eprintln!("\nPlease report this error via Discord:");
-        eprintln!("https://discord.gg/A9QXpDUHX");
+        eprintln!("{DISCORD_URL}");
         eprintln!("========================================");
         wait_for_user();
         std::process::exit(1);
@@ -125,7 +125,7 @@ where
         err
     );
     eprintln!("\nPlease report this error via Discord:");
-    eprintln!("https://discord.gg/A9QXpDUHX");
+    eprintln!("{DISCORD_URL}");
     eprintln!("========================================");
     false
 }
@@ -348,7 +348,7 @@ fn run_app() -> Result<(), Box<dyn Error>> {
         println!("Simply keep this window open in the background and play as usual.");
         println!("Your Squire will silently observe and generate a report after your next match.");
         println!();
-        println!("Feedback & Support: https://discord.gg/A9QXpDUHX");
+        println!("Feedback & Support: {DISCORD_URL}");
         println!("════════════════════════════════════════");
         println!();
 

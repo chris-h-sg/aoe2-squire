@@ -634,7 +634,7 @@
 </head>
 
 <body>
-    <a href="https://discord.gg/A9QXpDUHX" target="_blank" class="corner-ribbon">Share<br>Feedback</a>
+    <a href="{{ discord_url | safe }}" target="_blank" class="corner-ribbon">Share<br>Feedback</a>
     <div class="container" style="padding-top: 20px;">
         <div class="kpi-grid">
             <!-- Scorecard Card (spans 2x2) -->
@@ -888,7 +888,7 @@
         </div>
 
         <div class="report-footer">
-            Created by <a href="https://github.com/chris-h-sg/aoe2-squire" target="_blank">AoE2 Squire</a> version {{ meta.app_version }} | <a href="https://discord.gg/A9QXpDUHX" target="_blank">Give Feedback</a> on Discord!
+            Created by <a href="https://github.com/chris-h-sg/aoe2-squire" target="_blank">AoE2 Squire</a> version {{ meta.app_version }} | <a href="{{ discord_url | safe }}" target="_blank">Give Feedback</a> on Discord!
         </div>
     </div>
 

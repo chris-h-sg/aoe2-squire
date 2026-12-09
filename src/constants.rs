@@ -1,3 +1,6 @@
+// --- Community ---
+pub const DISCORD_URL: &str = "https://discord.gg/k9DubjSJAQ"; // also in README.md
+
 // --- Capture Loop ---
 pub const CAPTURE_INTERVAL_MS: u64 = 250;
 pub const HOUSED_INTERPOLATION_TIMEOUT_MS: u64 = 1000;

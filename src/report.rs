@@ -1,6 +1,6 @@
 use crate::analysis::{floating::FloatingReport, housing::HousingReport, idle::IdleReport};
 use crate::constants::{
-    GRADE_GOLD_THRESHOLD_PCT, GRADE_SILVER_THRESHOLD_PCT, OVERALL_GOLD_MIN_STARS,
+    DISCORD_URL, GRADE_GOLD_THRESHOLD_PCT, GRADE_SILVER_THRESHOLD_PCT, OVERALL_GOLD_MIN_STARS,
     OVERALL_SILVER_MIN_STARS,
 };
 use crate::replay::MatchMetadata;
@@ -302,6 +302,7 @@ pub fn generate_report(
         chart => chart_data,
         chart_js_lib => chart_js_lib,
         grades => grades,
+        discord_url => DISCORD_URL,
     })
 }
 
@@ -416,6 +417,11 @@ mod tests {
         assert!(
             html.contains("AoE2 Squire"),
             "HTML should contain the app name in the title"
+        );
+        assert_eq!(
+            html.matches(&format!("href=\"{DISCORD_URL}\"")).count(),
+            2,
+            "both Discord links (ribbon and footer) should use DISCORD_URL"
         );
         assert!(
             html.contains("Idle Villagers"),
